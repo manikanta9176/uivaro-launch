@@ -40,3 +40,4 @@ Start with AGENTS.md and template.manifest.json. Never place credentials in publ
 - /pricing: Pricing
 - /product: Product
 - /workspace: Workspace
+- /components: Component reference

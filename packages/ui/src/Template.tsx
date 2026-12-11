@@ -1,184 +1,13 @@
 "use client";
 import { routeHref } from "./shared";
 import { useState } from "react";
-import {
-  Shell,
-  Header,
-  Footer,
-  Story,
-  Reveal,
-  Icon,
-  Dialog,
-  PageTitle,
-  Tag,
-  ContactForm,
-  useRoute,
-  useSaved,
-} from "./shared";
+import { Shell, Header, Footer, Story, Icon, Dialog, PageTitle, Tag, ContactForm, useRoute, useSaved } from "./shared";
 import "./styles.css";
-const links = [
-  { title: "Product", route: "product" },
-  { title: "Pricing", route: "pricing" },
-  { title: "Integrations", route: "integrations" },
-  { title: "Changelog", route: "changelog" },
-];
-const features = [
-  {
-    name: "Plan",
-    title: "A clear path from here to shipped.",
-    copy: "Bring your roadmap, priorities, and the next small step into one shared view.",
-    icon: "grid",
-  },
-  {
-    name: "Focus",
-    title: "Less noise. More forward.",
-    copy: "A calm space for the work in front of you. See what matters and let the rest wait.",
-    icon: "sun",
-  },
-  {
-    name: "Connect",
-    title: "Good work happens together.",
-    copy: "Keep decisions close to the work. Share context, unblock your team, and keep moving.",
-    icon: "users",
-  },
-];
-const faqs = [
-  [
-    "Is this a real project management service?",
-    "Orbit is an illustrative frontend template by Uivaro. The interactive demo stores changes in your browser. Connect your own authentication and backend to launch a real product.",
-  ],
-  [
-    "Can I customise the interface?",
-    "Yes. Every layout, colour, component, and interaction is included as editable source. The public template code is MIT licensed.",
-  ],
-  [
-    "What happens when I create a workspace?",
-    "A demo workspace is saved locally in this browser. No account, subscription, or remote workspace is created.",
-  ],
-  [
-    "Does the interface support reduced motion?",
-    "Yes. Spatial motion and long sticky scenes are disabled when your system requests reduced motion.",
-  ],
-];
-export function Board({ mode = 0 }: { mode?: number }) {
-  const [done, setDone] = useState<string[]>([]);
-  const tasks = [
-    ["Design", "Refine the onboarding flow", "Mia", "purple"],
-    ["Engineering", "Build the workspace settings", "Leo", "blue"],
-    ["Research", "Talk to our first customers", "Alex", "green"],
-    ["Product", "Prepare the launch checklist", "Sam", "orange"],
-  ];
-  return (
-    <div className="la-board">
-      <aside>
-        <strong>
-          <span>◒</span> orbit
-        </strong>
-        <p>Your workspace</p>
-        <span>
-          <Icon name="grid" size={15} />
-          Overview
-        </span>
-        <span>
-          <Icon name="chart" size={15} />
-          Roadmap
-        </span>
-        <span>
-          <Icon name="users" size={15} />
-          Team
-        </span>
-        <div className="la-board-project">
-          <small>Projects</small>
-          <span className="selected">● Website launch</span>
-          <span>● Mobile experience</span>
-          <span>● Customer insights</span>
-        </div>
-      </aside>
-      <div className="la-board-main">
-        <div className="la-board-top">
-          <span>Projects / Website launch</span>
-          <span>AM &nbsp; LS &nbsp; +2</span>
-        </div>
-        <div className="la-board-title">
-          <div>
-            <p>Make something people love.</p>
-            <h3>
-              {
-                [
-                  "Website launch",
-                  "Your focus for today",
-                  "Team conversations",
-                ][mode]
-              }
-            </h3>
-          </div>
-          <Tag>In progress</Tag>
-        </div>
-        <div className="la-board-tabs">
-          <span>Overview</span>
-          <span>Board</span>
-          <span>Timeline</span>
-          <span>Files</span>
-        </div>
-        <div className="la-board-stats">
-          <div>
-            <small>Project health</small>
-            <strong>
-              On track <Icon name="check" size={15} />
-            </strong>
-          </div>
-          <div>
-            <small>Tasks completed</small>
-            <strong>
-              {12 + done.length} <em>/ 24</em>
-            </strong>
-          </div>
-          <div>
-            <small>Time to launch</small>
-            <strong>14 days</strong>
-          </div>
-        </div>
-        <h4>
-          {mode === 1
-            ? "Your priorities"
-            : mode === 2
-              ? "Work worth talking about"
-              : "This week’s priorities"}
-        </h4>
-        <div className="la-tasks">
-          {tasks.map(([tag, name, person, color]) => (
-            <button
-              className={`la-task ${done.includes(name) ? "done" : ""}`}
-              key={name}
-              onClick={() =>
-                setDone((old) =>
-                  old.includes(name)
-                    ? old.filter((x) => x !== name)
-                    : [...old, name],
-                )
-              }
-              aria-pressed={done.includes(name)}
-            >
-              <span className="la-checkbox">
-                {done.includes(name) && <Icon name="check" size={12} />}
-              </span>
-              <span>
-                {name}
-                <small>{tag}</small>
-              </span>
-              <span className={`la-person ${color}`}>{person[0]}</span>
-              <span className="la-due">Tomorrow</span>
-            </button>
-          ))}
-        </div>
-        <div className="la-board-bottom">
-          <span>Everything has a place.</span>
-          <span>And a little room to grow.</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { links } from "./data/links";
+import { features } from "./data/features";
+import { faqs } from "./data/faqs";
+import { Board } from "./components/sections/Board";
+
 export default function Launch() {
   const route = useRoute();
   const [feature, setFeature] = useState(0);
@@ -608,3 +437,5 @@ export default function Launch() {
     </Shell>
   );
 }
+
+export { Board } from "./components/sections/Board";
