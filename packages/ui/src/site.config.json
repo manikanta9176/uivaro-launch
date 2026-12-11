@@ -1,0 +1,16 @@
+{
+  "id": "launch",
+  "name": "Launch",
+  "tagline": "Big ideas. A little more orbit",
+  "description": "Launch is a complete, responsive Uivaro UI template with account, authentication, security and policy pages. Available for Next.js and React + Vite.",
+  "url": "https://uivaro-launch.vercel.app",
+  "repository": "https://github.com/manikanta9176/uivaro-launch",
+  "supportUrl": "https://github.com/manikanta9176/uivaro-launch/issues",
+  "operator": "Uivaro",
+  "demoOnly": true,
+  "backend": "adapter",
+  "theme": {
+    "background": "#f0f2ff",
+    "accent": "#3e49c8"
+  }
+}
