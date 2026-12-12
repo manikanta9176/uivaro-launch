@@ -1,6 +1,6 @@
 # Launch
 
-> Launch is a complete, responsive Uivaro UI template with account, authentication, security and policy pages. Available for Next.js and React + Vite.
+> A complete product website with a live demo board, pricing toggle, integrations and local onboarding.
 
 Mode: public demo; no real account or infrastructure operations
 
